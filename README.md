@@ -24,7 +24,7 @@ Versão sempre atualizada do meu currículo de **Analista de Dados**, com o port
 
 - **Experiência:** 3 anos em escritório de advocacia previdenciária, incluindo um relatório em Power BI que integrou três bases do escritório (contratações, ações e sentenças de 2023 a 2025).
 - **Projetos:** [Análise de Vendas ContosoRetailDW](https://github.com/BrotherVel/Dashboard-sales-ContosoRetailDW), [Acompanhamento de Produção](https://github.com/BrotherVel/pratica-de-projetos/tree/main/Acompanhamento%20de%20Produ%C3%A7%C3%A3o) e um sistema financeiro em PostgreSQL com migração e conferência de 38 planilhas.
-- **Formação:** Tecnologia em Análise e Desenvolvimento de Sistemas, UniCesumar (2026).
+- **Formação:** Tecnologia em Análise e Desenvolvimento de Sistemas, UniCesumar (cursando, conclusão prevista para o início de 2027).
 
 ## Certificados
 
