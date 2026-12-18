@@ -7,21 +7,26 @@
 <meta name="description" content="Currículo de Lucas Reis Rodrigues, Analista de Dados: SQL, Power BI, Python e qualidade de dados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
   /*
-   * Currículo em HTML: edite o texto aqui e gere o PDF com ../gerar-pdf.ps1
-   * Paleta: um único destaque (azul petróleo) + tons de cinza.
+   * Duas versões a partir deste mesmo arquivo:
+   *   index.html                    -> versão DIGITAL (links clicáveis + página de portfólio)
+   *   index.html?versao=impressao   -> versão para IMPRESSÃO (1 página, sem links, endereços escritos por extenso)
+   * Os PDFs são gerados por ../gerar-pdf.ps1
    */
+  if (new URLSearchParams(location.search).get("versao") === "impressao") {
+    document.documentElement.classList.add("impressao");
+  }
+</script>
+<style>
   :root {
-    --ink: #17202b;
-    --text: #2b3541;
-    --muted: #5d6875;
-    --line: #dfe4ea;
-    --soft: #f3f6f8;
+    --ink: #16202a;
+    --text: #2a3440;
+    --muted: #5f6b78;
+    --line: #d9e0e7;
+    --soft: #f2f5f8;
     --accent: #0f4c6e;
-    --accent-2: #2a8fa8;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   }
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
@@ -29,233 +34,198 @@
   body {
     font-family: "Inter", "Segoe UI", Arial, sans-serif;
     color: var(--text);
-    font-size: 8.85pt;
+    font-size: 8.8pt;
     line-height: 1.4;
-    background: #e9edf1;
+    background: #e8ecf0;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   a { color: inherit; text-decoration: none; }
+
+  /* ---------- página A4 ---------- */
   .page {
     width: 210mm;
     height: 297mm;
     margin: 10mm auto;
+    padding: 12mm 15mm 9mm 19mm;
     background: #fff;
     position: relative;
     overflow: hidden;
-    padding: 11mm 14mm 10mm 15mm;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 2px 18px rgba(15, 30, 45, .12);
+  }
+  .page::before {           /* faixa lateral (só na versão digital) */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4mm;
+    background: var(--accent);
   }
   @media print {
     body { background: #fff; }
-    .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
-    .page:last-child { page-break-after: auto; break-after: auto; }
-  }
-
-  /* faixa vertical discreta à esquerda: a "linha do fluxo de dados" */
-  .page::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4.2mm;
-    background: linear-gradient(180deg, var(--accent) 0%, var(--accent) 62%, var(--accent-2) 100%);
+    .page { margin: 0; box-shadow: none; break-after: page; }
+    .page:last-child { break-after: auto; }
   }
 
   /* ---------- cabeçalho ---------- */
-  header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
-  .name {
-    font-size: 24pt; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
-    line-height: 1; margin: 0;
-  }
-  .role {
-    margin: 2mm 0 0; font-size: 10.2pt; white-space: nowrap; font-weight: 600; color: var(--accent); letter-spacing: -.005em;
-  }
+  .name { margin: 0; font-size: 24pt; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+  .role { margin: 1.6mm 0 0; font-size: 10.5pt; font-weight: 600; color: var(--accent); }
   .role span { color: var(--muted); font-weight: 500; }
-  .contact { text-align: right; font-size: 8pt; color: var(--muted); line-height: 1.55; white-space: nowrap; }
-  .contact a { color: var(--text); }
-  .contact a:hover { color: var(--accent); }
-  .contact b { font-weight: 600; color: var(--accent); font-family: var(--mono); font-size: 7.4pt; margin-right: 1.2mm; }
-
-  /* fluxo: o fio condutor do currículo */
-  .flow {
-    margin: 4.2mm 0 1mm;
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    border: 1px solid var(--line); border-radius: 2mm; overflow: hidden;
-    font-size: 7.6pt;
+  .contact {
+    margin: 2.6mm 0 0; padding: 0; list-style: none;
+    display: flex; flex-wrap: wrap; column-gap: 5mm; row-gap: .6mm;
+    font-size: 8.5pt; color: var(--text);
   }
-  .flow div { padding: 1.4mm 2.4mm 1.5mm; border-right: 1px solid var(--line); background: #fff; }
-  .flow div:last-child { border-right: 0; }
-  .flow small { display: block; font-family: var(--mono); font-size: 6.6pt; color: var(--accent-2); font-weight: 600; letter-spacing: .04em; }
-  .flow strong { display: block; color: var(--ink); font-weight: 700; font-size: 8.2pt; margin-top: .3mm; }
-  .flow span { color: var(--muted); }
-  .flow .hl { background: var(--accent); }
-  .flow .hl small { color: #9fd3e2; }
-  .flow .hl strong, .flow .hl span { color: #fff; }
+  .contact li { white-space: nowrap; }
+  .contact b { color: var(--muted); font-weight: 500; margin-right: 1.2mm; }
+  .contact a { border-bottom: 1px solid #c3d6e2; }
+  .rule { height: 0; border-top: 1.5px solid var(--accent); margin: 3.4mm 0 0; }
 
   /* ---------- seções ---------- */
-  section { margin-top: 3.1mm; }
+  section { margin-top: 3.4mm; }
   h2 {
-    display: flex; align-items: center; gap: 2.4mm;
-    font-size: 8.4pt; font-weight: 700; color: var(--accent);
-    text-transform: uppercase; letter-spacing: .14em; margin: 0 0 1.5mm;
+    margin: 0 0 1.6mm; font-size: 8.6pt; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .12em;
+    padding-bottom: 1mm; border-bottom: 1px solid var(--line);
   }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  h2 .n { font-family: var(--mono); color: var(--accent-2); font-size: 7.4pt; letter-spacing: 0; }
   p { margin: 0; }
-  .summary { font-size: 8.9pt; color: var(--text); }
-  .summary strong { color: var(--ink); font-weight: 600; }
+  strong { color: var(--ink); font-weight: 600; }
 
-  .item { margin-bottom: 2.1mm; }
-  .item:last-child { margin-bottom: 0; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .item-title { font-size: 9.7pt; font-weight: 700; color: var(--ink); }
+  .item + .item { margin-top: 2.6mm; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+  .item-title { font-size: 9.6pt; font-weight: 700; color: var(--ink); }
   .item-title .tag { font-weight: 500; color: var(--muted); }
-  .item-date { font-family: var(--mono); font-size: 7.6pt; color: var(--muted); white-space: nowrap; }
-  .item-sub { font-size: 8.5pt; color: var(--accent); font-weight: 600; margin-top: .2mm; }
-  .item-sub .links a { color: var(--accent); border-bottom: 1px solid #b9d3e0; }
-  .item-sub .sep { color: var(--line); margin: 0 1.4mm; }
-  .item-sub .stack { color: var(--muted); font-weight: 500; }
-  ul { margin: .8mm 0 0; padding-left: 4mm; }
-  li { margin: .35mm 0; padding-left: .6mm; }
-  li::marker { color: var(--accent-2); }
-  li strong { color: var(--ink); font-weight: 600; }
+  .item-date { font-size: 8.4pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .item-sub { margin-top: .3mm; font-size: 8.5pt; color: var(--muted); }
+  .item-sub .org { color: var(--accent); font-weight: 600; }
+  .item-sub a { color: var(--accent); font-weight: 600; border-bottom: 1px solid #c3d6e2; }
+  ul { margin: 1mm 0 0; padding-left: 4.2mm; }
+  li { margin: .5mm 0; padding-left: .4mm; }
+  li::marker { color: var(--accent); }
 
-  /* competências: agrupadas pelas mesmas etapas do fluxo */
-  .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: .7mm; column-gap: 3mm; font-size: 8.5pt; }
+  .skills { display: grid; grid-template-columns: 33mm 1fr; column-gap: 3mm; row-gap: .9mm; margin: 0; }
   .skills dt { font-weight: 700; color: var(--ink); }
-  .skills dd { margin: 0; color: var(--text); }
+  .skills dd { margin: 0; }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
-  .cert { display: flex; justify-content: space-between; gap: 3mm; margin: .5mm 0; font-size: 8.5pt; }
-  .cert a { color: var(--ink); font-weight: 600; }
-  .cert a::after { content: " ↗"; color: var(--accent-2); font-weight: 500; }
-  .cert span { color: var(--muted); white-space: nowrap; font-size: 8pt; }
-  .edu-title { font-weight: 700; color: var(--ink); font-size: 9.2pt; }
-  .muted { color: var(--muted); }
+  .certs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  .cert { display: flex; justify-content: space-between; gap: 3mm; margin: .45mm 0; }
+  .cert .c-name { font-weight: 600; color: var(--ink); }
+  .cert .c-org { color: var(--muted); white-space: nowrap; }
+  .note { margin-top: 1mm; font-size: 8.2pt; color: var(--muted); }
 
-  footer.foot {
-    position: absolute; left: 15mm; right: 15mm; bottom: 6mm;
-    display: flex; justify-content: space-between;
-    font-family: var(--mono); font-size: 6.8pt; color: #8a95a1;
+  .keywords {
+    margin-top: 3.6mm; padding: 2.6mm 3.4mm; border: 1px solid var(--line); border-radius: 1.6mm;
+    background: var(--soft); font-size: 8.2pt; color: var(--text); line-height: 1.55;
   }
-  footer.foot a { color: var(--accent); }
+  .keywords b { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 7.8pt; margin-right: 1.6mm; }
 
-  /* ---------- página 2: portfólio ---------- */
-  .p2-intro { font-size: 9.2pt; color: var(--muted); margin-top: 1.5mm; max-width: 160mm; }
-  .case { display: grid; grid-template-columns: 82mm 1fr; gap: 6mm; margin-top: 4.5mm; padding-top: 4.5mm; border-top: 1px solid var(--line); }
-  .case:first-of-type { border-top: 0; padding-top: 0; }
-  .shot { display: block; border: 1px solid var(--line); border-radius: 1.6mm; overflow: hidden; background: var(--soft); }
+  .foot {
+    margin-top: auto; padding-top: 2.4mm; white-space: nowrap;
+    display: flex; justify-content: space-between; gap: 5mm;
+    font-size: 7.6pt; color: #87929e;
+  }
+  .foot a { color: var(--accent); }
+
+  /* ---------- página 2 (portfólio, só digital) ---------- */
+  .intro { margin-top: 3mm; color: var(--muted); max-width: 165mm; }
+  .case { display: grid; grid-template-columns: 80mm 1fr; column-gap: 6mm; margin-top: 5mm; }
+  .case + .case { padding-top: 5mm; border-top: 1px solid var(--line); }
+  .shot { display: block; align-self: start; border: 1px solid var(--line); border-radius: 1.4mm; overflow: hidden; }
   .shot img { display: block; width: 100%; height: auto; }
-  .shot + .shot { margin-top: 2.5mm; }
-  .case h3 { margin: 0; font-size: 11pt; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
-  .case .kicker { font-family: var(--mono); font-size: 7pt; color: var(--accent-2); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
-  .case dl { margin: 2mm 0 0; font-size: 8.6pt; }
-  .case dt { font-weight: 700; color: var(--accent); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .08em; margin-top: 1.8mm; }
-  .case dd { margin: .4mm 0 0; }
-  .btns { margin-top: 2.6mm; display: flex; flex-wrap: wrap; gap: 1.6mm; }
-  .btn {
-    font-size: 7.8pt; font-weight: 600; color: var(--accent);
-    border: 1px solid #b9d3e0; border-radius: 99px; padding: .7mm 2.6mm;
-  }
-  .btn.solid { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .dq {
-    margin-top: 5mm; padding: 3.4mm 4mm; background: var(--soft); border-radius: 2mm;
-    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4mm; font-size: 8.2pt;
-  }
-  .dq strong { display: block; color: var(--ink); font-size: 8.6pt; margin-bottom: .6mm; }
-  .dq .muted { font-size: 7.9pt; }
+  .case h3 { margin: 0; font-size: 10.6pt; color: var(--ink); }
+  .case .stack { font-size: 8.2pt; color: var(--muted); margin-top: .4mm; }
+  .case dl { margin: 1.6mm 0 0; }
+  .case dt { margin-top: 1.5mm; font-size: 7.8pt; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+  .case dd { margin: .3mm 0 0; }
+  .btns { margin-top: 2.4mm; display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .btn { font-size: 8pt; font-weight: 600; color: var(--accent); border: 1px solid #b9d0de; border-radius: 99px; padding: .6mm 2.8mm; }
+  .btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pillars { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; padding: 3mm 3.6mm; background: var(--soft); border-radius: 1.6mm; font-size: 8.2pt; }
+  .pillars strong { display: block; margin-bottom: .4mm; }
+  .pillars span { color: var(--muted); }
+
+  /* ---------- alternância de versão ---------- */
+  .only-print { display: none !important; }
+  html.impressao .only-print { display: inline !important; }
+  html.impressao .foot.only-print { display: flex !important; }
+  html.impressao .only-digital { display: none !important; }
+  html.impressao .page { padding: 13mm 16mm 11mm 16mm; }   /* margens seguras para impressora */
+  html.impressao .page::before { display: none; }          /* sem faixa encostada na borda do papel */
+  html.impressao .keywords { background: #fff; }
+  html.impressao .contact a, html.impressao .item-sub a { border-bottom: 0; color: inherit; }
 </style>
 </head>
 <body>
 
-<!-- ======================= PÁGINA 1 · CURRÍCULO ======================= -->
+<!-- ============================ PÁGINA 1 · CURRÍCULO ============================ -->
 <div class="page">
-  <header class="top">
-    <div>
-      <h1 class="name">Lucas Reis Rodrigues</h1>
-      <p class="role">Analista de Dados <span>· Qualidade de Dados · SQL · Power BI · Python</span></p>
-    </div>
-    <div class="contact">
-      <div><b>loc</b>Bahia, Brasil</div>
-      <div><b>tel</b><a href="https://wa.me/5577999842612">+55 (77) 99984-2612</a></div>
-      <div><b>mail</b><a href="mailto:lucasreisrodrigues77@gmail.com">lucasreisrodrigues77@gmail.com</a></div>
-      <div><b>in</b><a href="https://www.linkedin.com/in/lucas-rodrigues-8a6259348">linkedin.com/in/lucas-rodrigues-8a6259348</a></div>
-      <div><b>git</b><a href="https://github.com/BrotherVel">github.com/BrotherVel</a></div>
-    </div>
+  <header>
+    <h1 class="name">Lucas Reis Rodrigues</h1>
+    <p class="role">Analista de Dados <span>· Qualidade de Dados · SQL · Power BI · Python</span></p>
+    <ul class="contact">
+      <li>Bahia, Brasil</li>
+      <li><a href="https://wa.me/5577999842612">+55 (77) 99984-2612</a></li>
+      <li><a href="mailto:lucasreisrodrigues77@gmail.com">lucasreisrodrigues77@gmail.com</a></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/lucas-rodrigues-8a6259348">linkedin.com/in/lucas-rodrigues-8a6259348</a></li>
+      <li><b>GitHub</b><a href="https://github.com/BrotherVel">github.com/BrotherVel</a></li>
+    </ul>
+    <div class="rule"></div>
   </header>
 
-  <div class="flow" aria-label="Como eu trabalho com dados">
-    <div><small>01</small><strong>Extrair</strong><span>SQL e bancos</span></div>
-    <div class="hl"><small>02 · DIFERENCIAL</small><strong>Validar</strong><span>qualidade primeiro</span></div>
-    <div><small>03</small><strong>Modelar</strong><span>fatos e DAX</span></div>
-    <div><small>04</small><strong>Visualizar</strong><span>Power BI</span></div>
-    <div><small>05</small><strong>Decidir</strong><span>com contexto</span></div>
-  </div>
-
   <section>
-    <h2><span class="n">//</span>Resumo</h2>
-    <p class="summary" style="margin-top:-.3mm">
-      Analista de dados cursando <strong>Análise e Desenvolvimento de Sistemas</strong> (UniCesumar, conclusão no início de 2027), com
-      <strong>3 anos em advocacia previdenciária</strong>, onde a conferência minuciosa de documentos e registros virou método.
-      Desenvolvo análises de ponta a ponta (SQL, tratamento e validação, modelagem dimensional e Power BI) tratando a
-      <strong>qualidade do dado como pré-requisito de qualquer insight</strong>, com IA generativa como apoio e validação humana do resultado.
+    <h2>Resumo</h2>
+    <p>
+      Analista de dados com <strong>3 anos de experiência em advocacia previdenciária</strong>, onde conferir documentos e cruzar
+      informações virou método. Desenvolvo análises de ponta a ponta, do SQL ao Power BI, tratando a
+      <strong>qualidade do dado como pré-requisito de qualquer insight</strong>.
     </p>
   </section>
 
   <section>
-    <h2><span class="n">//</span>Competências</h2>
+    <h2>Competências</h2>
     <dl class="skills">
-      <dt>Extração</dt>
-      <dd>SQL (T-SQL e PostgreSQL), SQL Server, Neon · JOINs, subqueries, CTEs, window functions</dd>
-      <dt>Qualidade</dt>
-      <dd>Power Query, Pandas · limpeza, padronização, deduplicação, validação por regras, conciliação de totais</dd>
-      <dt>Modelagem</dt>
-      <dd>Modelagem dimensional (fato/dimensão, star schema), DAX com inteligência temporal (MTD, YTD)</dd>
-      <dt>Visualização</dt>
-      <dd>Power BI, Excel, KPIs, storytelling com dados, UX de dashboards</dd>
-      <dt>Ferramentas</dt>
-      <dd>Python (Pandas, NumPy, Matplotlib, Jupyter), Git e GitHub, IA generativa (Claude) aplicada à análise</dd>
+      <dt>SQL</dt>
+      <dd>T-SQL, PostgreSQL, SQL Server · JOINs, CTEs, window functions</dd>
+      <dt>Qualidade de dados</dt>
+      <dd>Limpeza, padronização, deduplicação, validação por regras, conciliação de totais</dd>
+      <dt>BI e modelagem</dt>
+      <dd>Power BI, DAX (MTD, YTD), Power Query, Excel · modelagem dimensional (star schema)</dd>
+      <dt>Python e outros</dt>
+      <dd>Pandas, NumPy, Matplotlib, Jupyter · Git e GitHub · IA generativa</dd>
     </dl>
   </section>
 
   <section>
-    <h2><span class="n">//</span>Experiência</h2>
+    <h2>Experiência</h2>
     <div class="item">
       <div class="item-head">
         <div class="item-title">Assistente Jurídico <span class="tag">· Estágio</span></div>
         <div class="item-date">2023 – 2026</div>
       </div>
-      <div class="item-sub">Escritório de Advocacia Previdenciária Maria Emília Tanajura</div>
+      <div class="item-sub"><span class="org">Escritório de Advocacia Previdenciária Maria Emília Tanajura</span></div>
       <ul>
-        <li>Desenvolvi para o escritório um <strong>relatório de ações em Power BI</strong> integrando três bases de 2023 a 2025
-          (≈1,6 mil contratações, ≈1,5 mil ações distribuídas e ≈1,5 mil sentenças) para acompanhar o ciclo
-          contratação → distribuição → sentença por objeto da ação e comarca.</li>
-        <li><strong>Padronizei e consolidei as planilhas de origem</strong> (nomes, cidades, objetos da ação e datas) antes da carga,
-          garantindo consistência entre bases que eram mantidas separadamente.</li>
-        <li>Analisei documentação previdenciária e processual, <strong>cruzando informações entre documentos</strong> para identificar
-          inconsistências e lacunas em casos complexos, e organizei o controle de demandas e prazos.</li>
+        <li>Criei um <strong>relatório em Power BI</strong> com três bases do escritório (≈4,7 mil registros de 2023 a 2025) para
+          acompanhar o ciclo contratação → distribuição → sentença.</li>
+        <li><strong>Padronizei e consolidei as planilhas de origem</strong> (nomes, cidades, objetos e datas) antes da carga.</li>
+        <li>Cruzei documentação previdenciária e processual para <strong>identificar inconsistências e lacunas</strong>.</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2><span class="n">//</span>Projetos</h2>
+    <h2>Projetos</h2>
 
     <div class="item">
       <div class="item-head">
         <div class="item-title">Análise de Vendas e Lucros · ContosoRetailDW</div>
         <div class="item-date">2026</div>
       </div>
-      <div class="item-sub">
-        <span class="stack">SQL Server · Power BI · DAX</span><span class="sep">|</span>
-        <span class="links"><a href="https://github.com/BrotherVel/Dashboard-sales-ContosoRetailDW">repositório</a>
-        · <a href="https://app.powerbi.com/view?r=eyJrIjoiYzMzZjU2YzQtZGE5Yy00ODIwLTkyOWQtNWZlMTBmZTgzMWFkIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&amp;embedImagePlaceholder=true">dashboard online</a></span>
+      <div class="item-sub">SQL Server · Power BI · DAX
+        <span class="only-digital">· <a href="https://github.com/BrotherVel/Dashboard-sales-ContosoRetailDW">repositório</a> ·
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiYzMzZjU2YzQtZGE5Yy00ODIwLTkyOWQtNWZlMTBmZTgzMWFkIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&amp;embedImagePlaceholder=true">dashboard online</a></span>
+        <span class="only-print">· github.com/BrotherVel/Dashboard-sales-ContosoRetailDW</span>
       </div>
       <ul>
-        <li>Diagnóstico de vendas e lucro (2007–2009) de uma varejista global por região, canal e categoria: importação via SQL,
-          modelo relacional e medidas DAX de inteligência temporal.</li>
-        <li><strong>Cruzei os indicadores com o contexto macroeconômico</strong> (PIB, crise de 2008), validando hipóteses com fontes
-          antes de levá-las ao dashboard e propondo alternativas estratégicas.</li>
+        <li>Diagnóstico de vendas e lucro (2007–2009) por região, canal e categoria, com
+          <strong>hipóteses validadas pelo contexto da crise de 2008</strong> antes de entrarem no dashboard.</li>
       </ul>
     </div>
 
@@ -264,12 +234,10 @@
         <div class="item-title">Sistema Financeiro em Banco de Dados <span class="tag">· projeto real, em andamento</span></div>
         <div class="item-date">2026</div>
       </div>
-      <div class="item-sub"><span class="stack">PostgreSQL (Neon) · Modelagem dimensional · Migração e qualidade de dados</span></div>
+      <div class="item-sub">PostgreSQL · Modelagem dimensional · Migração e qualidade de dados</div>
       <ul>
-        <li>Diagnóstico de <strong>38 planilhas financeiras</strong> (2024–2026) em três formatos, mapeando duplicatas, categorias
-          com grafias distintas, datas em texto e totais misturados aos lançamentos.</li>
-        <li>Modelo dimensional com <em>staging</em>, auditoria e <strong>rastreio de origem</strong> (arquivo, aba, linha); migração por regras
-          documentadas com <strong>conferência mês a mês dos totais</strong> contra os relatórios originais.</li>
+        <li>Diagnóstico de <strong>38 planilhas</strong> (duplicatas, grafias distintas, datas em texto) e modelo com <em>staging</em>,
+          <strong>rastreio de origem</strong> e <strong>conferência mensal dos totais</strong> contra os relatórios originais.</li>
       </ul>
     </div>
 
@@ -278,74 +246,76 @@
         <div class="item-title">Dashboard de Acompanhamento de Produção</div>
         <div class="item-date">2026</div>
       </div>
-      <div class="item-sub">
-        <span class="stack">Power BI · DAX · Power Query</span><span class="sep">|</span>
-        <span class="links"><a href="https://github.com/BrotherVel/pratica-de-projetos/tree/main/Acompanhamento%20de%20Produ%C3%A7%C3%A3o">repositório</a>
-        · <a href="https://app.powerbi.com/view?r=eyJrIjoiYTBhYjI2ZGMtZTJjMC00NzJhLThiNTMtY2NhZTRhN2UxZGViIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">dashboard online</a></span>
+      <div class="item-sub">Power BI · DAX · Power Query
+        <span class="only-digital">· <a href="https://github.com/BrotherVel/pratica-de-projetos/tree/main/Acompanhamento%20de%20Produ%C3%A7%C3%A3o">repositório</a> ·
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiYTBhYjI2ZGMtZTJjMC00NzJhLThiNTMtY2NhZTRhN2UxZGViIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">dashboard online</a></span>
+        <span class="only-print">· github.com/BrotherVel/pratica-de-projetos</span>
       </div>
       <ul>
-        <li>Fato de produção com dimensões de data, turno, produto e máquina; medidas MTD/YTD e % de atingimento de metas.</li>
+        <li>Fato de produção por turno, produto e máquina; medidas MTD/YTD e % de atingimento de metas.</li>
       </ul>
     </div>
   </section>
 
-  <section class="two">
-    <div>
-      <h2><span class="n">//</span>Formação</h2>
-      <div class="edu-title">Tecnologia em Análise e Desenvolvimento de Sistemas</div>
-      <div class="muted">UniCesumar · cursando · conclusão: início de 2027</div>
-      <p style="margin-top:.6mm; font-size:8.2pt;">Ênfase em Banco de Dados e Engenharia de Software.</p>
-      <h2 style="margin-top:2.6mm;"><span class="n">//</span>Idiomas</h2>
-      <p style="font-size:8.5pt;">Português nativo · Inglês básico (leitura técnica)</p>
+  <section>
+    <h2>Formação e idiomas</h2>
+    <div class="item-head">
+      <div class="item-title">Tecnologia em Análise e Desenvolvimento de Sistemas <span class="tag">· UniCesumar</span></div>
+      <div class="item-date">cursando · conclusão: início de 2027</div>
     </div>
-    <div>
-      <h2><span class="n">//</span>Certificações</h2>
-      <div class="cert"><a href="https://files.curseduca.com/33bf9491-a4ee-4db4-bc5a-52751d6b2e59/35c7dd69.png">Power BI &amp; Data Analytics</a><span>Comunidade Bruce</span></div>
-      <div class="cert"><a href="https://files.curseduca.com/33bf9491-a4ee-4db4-bc5a-52751d6b2e59/10f63466a1984c150866fc13d7dbe1c0ec9c9e6a.png">SQL para Análise de Dados</a><span>Comunidade Bruce</span></div>
-      <div class="cert"><a href="https://comunidade.curseduca.pro/verify/ca2fd61fad522a141aba38a12f9d672101db02a4">Python Fundamentos</a><span>Comunidade Bruce · 2026</span></div>
-      <div class="cert"><a href="https://comunidade.curseduca.pro/verify/891e9bc133faebba51c3bcd2e9b448b39b15a94c">IA com Aplicações Práticas</a><span>Comunidade Bruce · 2026</span></div>
-      <div class="cert"><a href="https://github.com/BrotherVel/profissional-data-analyst/blob/main/certificados/fundacao-bradesco-analise-de-dados-no-power-bi.pdf">Análise de Dados no Power BI</a><span>Fundação Bradesco · 2026</span></div>
-      <div class="cert" style="margin-top:1.4mm;"><span style="white-space:normal;color:var(--muted);font-size:8.2pt;">Em curso: Python para Análise de Dados · Comunidade Bruce</span></div>
-    </div>
+    <div class="item-sub">Idiomas: português nativo · inglês básico (leitura técnica)</div>
   </section>
 
-  <footer class="foot">
-    <span>Links clicáveis neste PDF</span>
-    <a href="https://github.com/BrotherVel/profissional-data-analyst">versão mais recente e portfólio: github.com/BrotherVel/profissional-data-analyst</a>
+  <section>
+    <h2>Certificações</h2>
+    <div class="certs">
+      <div class="cert"><a class="c-name" href="https://files.curseduca.com/33bf9491-a4ee-4db4-bc5a-52751d6b2e59/35c7dd69.png">Power BI &amp; Data Analytics</a><span class="c-org">Comunidade Bruce</span></div>
+      <div class="cert"><a class="c-name" href="https://comunidade.curseduca.pro/verify/891e9bc133faebba51c3bcd2e9b448b39b15a94c">IA com Aplicações Práticas</a><span class="c-org">Comunidade Bruce</span></div>
+      <div class="cert"><a class="c-name" href="https://files.curseduca.com/33bf9491-a4ee-4db4-bc5a-52751d6b2e59/10f63466a1984c150866fc13d7dbe1c0ec9c9e6a.png">SQL para Análise de Dados</a><span class="c-org">Comunidade Bruce</span></div>
+      <div class="cert"><a class="c-name" href="https://github.com/BrotherVel/profissional-data-analyst/blob/main/certificados/fundacao-bradesco-analise-de-dados-no-power-bi.pdf">Análise de Dados no Power BI</a><span class="c-org">Fundação Bradesco</span></div>
+      <div class="cert"><a class="c-name" href="https://comunidade.curseduca.pro/verify/ca2fd61fad522a141aba38a12f9d672101db02a4">Python Fundamentos</a><span class="c-org">Comunidade Bruce</span></div>
+    </div>
+    <p class="note">Em curso: Python para Análise de Dados (Comunidade Bruce)</p>
+  </section>
+
+  <div class="keywords">
+    <b>Palavras-chave</b>
+    Analista de Dados · Data Analyst · Qualidade de Dados · Data Quality · Data Cleaning · SQL · PostgreSQL · SQL Server ·
+    Power BI · DAX · Power Query · Excel · Python · Pandas · ETL · Modelagem Dimensional · Business Intelligence · Dashboards ·
+    KPIs · Visualização de Dados · Storytelling com Dados
+  </div>
+
+  <footer class="foot only-digital">
+    <span>Portfólio com imagens na página 2</span>
+    <span>Certificados: <a href="https://github.com/BrotherVel/profissional-data-analyst">github.com/BrotherVel/profissional-data-analyst</a></span>
+  </footer>
+  <footer class="foot only-print">
+    <span>Certificados e portfólio: github.com/BrotherVel/profissional-data-analyst</span>
   </footer>
 </div>
 
-<!-- ======================= PÁGINA 2 · PORTFÓLIO ======================= -->
-<div class="page">
-  <header class="top">
-    <div>
-      <h1 class="name" style="font-size:19pt;">Portfólio em destaque</h1>
-      <p class="role">Lucas Reis Rodrigues <span>· Analista de Dados</span></p>
-    </div>
-    <div class="contact">
-      <div><b>git</b><a href="https://github.com/BrotherVel">github.com/BrotherVel</a></div>
-      <div><b>in</b><a href="https://www.linkedin.com/in/lucas-rodrigues-8a6259348">linkedin.com/in/lucas-rodrigues-8a6259348</a></div>
-    </div>
+<!-- ============================ PÁGINA 2 · PORTFÓLIO (só digital) ============================ -->
+<div class="page only-digital">
+  <header>
+    <h1 class="name" style="font-size:19pt;">Portfólio</h1>
+    <p class="role">Lucas Reis Rodrigues <span>· Analista de Dados</span></p>
+    <div class="rule"></div>
   </header>
-  <p class="p2-intro">Cada projeto segue o mesmo caminho: entender a pergunta de negócio, garantir que os dados são confiáveis e só então
-    transformar números em decisão. Clique nas imagens e nos botões para abrir os dashboards e os repositórios.</p>
+  <p class="intro">Em cada projeto: entender a pergunta de negócio, garantir que os dados são confiáveis e só então transformar
+    números em decisão. Clique nas imagens e nos botões para abrir os dashboards e os repositórios.</p>
 
-  <div class="case" style="margin-top:6mm;">
+  <div class="case">
+    <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiYzMzZjU2YzQtZGE5Yy00ODIwLTkyOWQtNWZlMTBmZTgzMWFkIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&amp;embedImagePlaceholder=true"><img src="assets/contoso-overview.jpg" alt="Dashboard de vendas ContosoRetailDW"></a>
     <div>
-      <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiYzMzZjU2YzQtZGE5Yy00ODIwLTkyOWQtNWZlMTBmZTgzMWFkIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&amp;embedImagePlaceholder=true"><img src="assets/contoso-overview.jpg" alt="Visão geral do dashboard de vendas ContosoRetailDW"></a>
-    </div>
-    <div>
-      <div class="kicker">SQL Server · Power BI · DAX · Pesquisa de mercado</div>
       <h3>Análise de Vendas e Lucros · ContosoRetailDW</h3>
+      <div class="stack">SQL Server · Power BI · DAX · pesquisa de mercado</div>
       <dl>
         <dt>Pergunta</dt>
         <dd>Por que o desempenho de uma varejista global caiu entre 2007 e 2009, e onde estão as melhores oportunidades?</dd>
         <dt>Dados e qualidade</dt>
-        <dd>Importação da FactSales e dimensões via SQL com consultas padronizadas; laboratório exploratório em que hipóteses
-          foram testadas e descartadas antes de entrarem no relatório final.</dd>
+        <dd>Consultas SQL padronizadas e um laboratório exploratório em que hipóteses foram testadas e descartadas antes do relatório final.</dd>
         <dt>Entrega</dt>
-        <dd>Dashboard interativo (visão geral, cenário, regiões, tendências) e página de síntese com alternativas estratégicas,
-          sustentadas por um mapa de pesquisa econômica com fontes reais do período.</dd>
+        <dd>Dashboard interativo e página de síntese com alternativas estratégicas, apoiada em um mapa de pesquisa econômica com fontes do período.</dd>
       </dl>
       <div class="btns">
         <a class="btn solid" href="https://app.powerbi.com/view?r=eyJrIjoiYzMzZjU2YzQtZGE5Yy00ODIwLTkyOWQtNWZlMTBmZTgzMWFkIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9&amp;embedImagePlaceholder=true">Abrir dashboard</a>
@@ -356,19 +326,17 @@
   </div>
 
   <div class="case">
+    <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiYTBhYjI2ZGMtZTJjMC00NzJhLThiNTMtY2NhZTRhN2UxZGViIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9"><img src="assets/producao-overview.jpg" alt="Dashboard de acompanhamento de produção"></a>
     <div>
-      <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiYTBhYjI2ZGMtZTJjMC00NzJhLThiNTMtY2NhZTRhN2UxZGViIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9"><img src="assets/producao-overview.jpg" alt="Dashboard de acompanhamento de produção"></a>
-    </div>
-    <div>
-      <div class="kicker">Power BI · DAX · Power Query</div>
       <h3>Dashboard de Acompanhamento de Produção</h3>
+      <div class="stack">Power BI · DAX · Power Query</div>
       <dl>
         <dt>Pergunta</dt>
         <dd>A produção está atingindo as metas no mês e no ano, por turno, produto e máquina?</dd>
         <dt>Dados e qualidade</dt>
-        <dd>Parâmetros de origem e de período, tipagem explícita e consultas organizadas para que cada atualização produza o mesmo resultado.</dd>
+        <dd>Parâmetros de origem e período e tipagem explícita, para que cada atualização produza o mesmo resultado.</dd>
         <dt>Entrega</dt>
-        <dd>Painel anual e mensal com MTD, YTD e % de atingimento, navegação por botões e layout desenhado para leitura rápida.</dd>
+        <dd>Painel anual e mensal com MTD, YTD e % de atingimento, com navegação por botões.</dd>
       </dl>
       <div class="btns">
         <a class="btn solid" href="https://app.powerbi.com/view?r=eyJrIjoiYTBhYjI2ZGMtZTJjMC00NzJhLThiNTMtY2NhZTRhN2UxZGViIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir dashboard</a>
@@ -377,27 +345,33 @@
     </div>
   </div>
 
-  <div class="dq">
-    <div><strong>Validação</strong><span class="muted">Contagens e totais conferidos contra a origem antes de qualquer análise.</span></div>
-    <div><strong>Padronização</strong><span class="muted">Regras escritas e repetíveis para nomes, datas, categorias e valores.</span></div>
-    <div><strong>Rastreabilidade</strong><span class="muted">Todo registro tratado sabe de onde veio e o que mudou.</span></div>
-    <div><strong>Documentação</strong><span class="muted">Decisões, dúvidas e regras ficam registradas no repositório.</span></div>
+  <div class="pillars">
+    <div><strong>Validação</strong><span>Contagens e totais conferidos contra a origem.</span></div>
+    <div><strong>Padronização</strong><span>Regras escritas e repetíveis.</span></div>
+    <div><strong>Rastreabilidade</strong><span>Cada registro sabe de onde veio.</span></div>
+    <div><strong>Documentação</strong><span>Decisões registradas no repositório.</span></div>
   </div>
 
   <section style="margin-top:5mm;">
-    <h2><span class="n">//</span>Também no GitHub</h2>
+    <h2>Também no GitHub</h2>
     <ul style="margin-top:0;">
-      <li><a href="https://github.com/BrotherVel/dax-bi-data_analyst-core"><strong>Data Analyst Core</strong></a>: base de conhecimento em SQL, DAX e Power Query com exemplos práticos e boas práticas.</li>
-      <li><a href="https://github.com/BrotherVel/estudos-comunidade-brucefonseca"><strong>Estudos de SQL e Python</strong></a>: consultas de JOINs a window functions (ROW_NUMBER, RANK, LAG/LEAD, frames) e notebooks com Pandas.</li>
-      <li><a href="https://github.com/BrotherVel/morphead-beta"><strong>Morphead</strong></a>: plugin de áudio em C++ desenvolvido com IA e ajustado por medições (nível estável em ±0,1 dB), mostrando método e validação fora da área de dados.</li>
+      <li><a href="https://github.com/BrotherVel/dax-bi-data_analyst-core"><strong>Data Analyst Core</strong></a>: base de conhecimento em SQL, DAX e Power Query.</li>
+      <li><a href="https://github.com/BrotherVel/estudos-comunidade-brucefonseca"><strong>Estudos de SQL e Python</strong></a>: de JOINs a window functions, e notebooks com Pandas.</li>
+      <li><a href="https://github.com/BrotherVel/morphead-beta"><strong>Morphead</strong></a>: plugin de áudio em C++ feito com IA e ajustado por medições (nível estável em ±0,1 dB).</li>
     </ul>
   </section>
 
   <footer class="foot">
     <span>Lucas Reis Rodrigues · Analista de Dados</span>
-    <a href="https://github.com/BrotherVel/profissional-data-analyst">github.com/BrotherVel/profissional-data-analyst</a>
+    <a href="https://github.com/BrotherVel">github.com/BrotherVel</a>
   </footer>
 </div>
 
+<script>
+  // Na versão para impressão, nenhum link fica no PDF.
+  if (document.documentElement.classList.contains("impressao")) {
+    document.querySelectorAll("a[href]").forEach(a => a.removeAttribute("href"));
+  }
+</script>
 </body>
 </html>
