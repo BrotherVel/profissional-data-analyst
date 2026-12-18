@@ -24,7 +24,7 @@ Os dois PDFs trazem um campo de **palavras-chave** para facilitar a triagem por 
 
 ## Destaques
 
-- **Experiência:** 3 anos em escritório de advocacia previdenciária, incluindo um relatório em Power BI que integrou três bases do escritório (contratações, ações e sentenças de 2023 a 2025).
+- **Experiência:** estágio jurídico desde 2023 em escritório de advocacia previdenciária, bancária e do consumidor (contencioso, peças processuais, controle de prazos e gestão de informações). Por iniciativa própria, montei um relatório em Power BI com três bases do escritório.
 - **Projetos:** [Análise de Vendas ContosoRetailDW](https://github.com/BrotherVel/Dashboard-sales-ContosoRetailDW), [Acompanhamento de Produção](https://github.com/BrotherVel/pratica-de-projetos/tree/main/Acompanhamento%20de%20Produ%C3%A7%C3%A3o) e um sistema financeiro em PostgreSQL com migração e conferência de 38 planilhas.
 - **Formação:** Tecnologia em Análise e Desenvolvimento de Sistemas, UniCesumar (cursando, conclusão prevista para o início de 2027).
 
